@@ -100,6 +100,124 @@ export const siteConfig = {
     showInstallationSupport: false,
     installationSupportText:
       "[ADD: Verified on-site commissioning duration and remote support SLA before enabling]",
+    showEmissionStats: false,
+    emissionStatsText:
+      "[ADD: Verified OEM / regional emission regulation figures (e.g. BS-VI / Euro VI NOx reduction range and dosing rate) before enabling]",
+  },
+
+  whyAdBlue: {
+    scrSteps: [
+      {
+        step: 1,
+        code: "SCR-01",
+        title: "Diesel Combustion Produces NOx",
+        detail:
+          "High-temperature diesel engines create harmful nitrogen oxides (NOx) in raw exhaust gas.",
+      },
+      {
+        step: 2,
+        code: "SCR-02",
+        title: "Precision DEF Injection",
+        detail:
+          "A dosing injector sprays 32.5% high-purity urea solution into the hot exhaust pipe upstream of the catalyst.",
+      },
+      {
+        step: 3,
+        code: "SCR-03",
+        title: "Hydrolysis & Catalyst Reaction",
+        detail:
+          "Exhaust heat converts urea into ammonia, which reacts with NOx across the Selective Catalytic Reduction (SCR) ceramic core.",
+      },
+      {
+        step: 4,
+        code: "SCR-04",
+        title: "Clean Exhaust Out (N₂ + H₂O)",
+        detail:
+          "Nitrogen oxides break down into harmless atmospheric nitrogen (N₂) and water vapour (H₂O).",
+      },
+    ],
+    localManufacturingAdvantages: [
+      {
+        code: "01",
+        title: "Stop Shipping 67.5% Water Long Distance",
+        description:
+          "Two-thirds of finished DEF is demineralised water. Producing near regional demand corridors avoids paying heavy freight on water weight.",
+      },
+      {
+        code: "02",
+        title: "Recurring Consumable Tied to Diesel Mileage",
+        description:
+          "Unlike a one-time spare part, SCR diesel vehicles and equipment consume DEF continuously every time they refuel.",
+      },
+      {
+        code: "03",
+        title: "Fresh Batches Protect Quality",
+        description:
+          "DEF degrades under high ambient heat over long storage. Local batching keeps inventory fresh for fleets and forecourts.",
+      },
+      {
+        code: "04",
+        title: "One Plant, Four Packaging Formats",
+        description:
+          "Serve retail stations with 5–20 L cans/buckets and bulk industrial yards with 200 L barrels and 1,000 L IBC totes.",
+      },
+    ],
+    demandSectors: [
+      {
+        id: "fleets",
+        code: "SEC-01",
+        title: "Commercial Trucks & Buses",
+        summary:
+          "Long-haul freight, intercity buses, and logistics fleets operating SCR-equipped diesel vehicles.",
+        recommendedPackaging: ["barrel", "ibc"] as PackagingOptionId[],
+        packagingLabel: "Barrel (200 L) · IBC (1,000 L)",
+      },
+      {
+        id: "fuel-stations",
+        code: "SEC-02",
+        title: "Fuel Stations & Highway Retail",
+        summary:
+          "Forecourt retail packs and dispenser refills for highway truckers and passenger diesel cars.",
+        recommendedPackaging: ["can", "bucket"] as PackagingOptionId[],
+        packagingLabel: "Can (5–20 L) · Bucket (10–20 L)",
+      },
+      {
+        id: "mining-construction",
+        code: "SEC-03",
+        title: "Construction & Mining Equipment",
+        summary:
+          "Excavators, loaders, dump trucks, and quarry machinery running continuous heavy shifts.",
+        recommendedPackaging: ["barrel", "ibc"] as PackagingOptionId[],
+        packagingLabel: "Barrel (200 L) · IBC (1,000 L)",
+      },
+      {
+        id: "agriculture",
+        code: "SEC-04",
+        title: "Agriculture & Tractors",
+        summary:
+          "Modern emission-compliant tractors, harvesters, and regional farm co-operative supply depots.",
+        recommendedPackaging: ["can", "bucket", "barrel"] as PackagingOptionId[],
+        packagingLabel: "Can · Bucket · Barrel",
+      },
+      {
+        id: "generators",
+        code: "SEC-05",
+        title: "Industrial Diesel Generators",
+        summary:
+          "Stationary backup and prime-power diesel gensets fitted with SCR after-treatment systems.",
+        recommendedPackaging: ["barrel", "ibc"] as PackagingOptionId[],
+        packagingLabel: "Barrel (200 L) · IBC (1,000 L)",
+      },
+      {
+        id: "marine-rail",
+        code: "SEC-06",
+        title: "Marine, Port & Rail Auxiliaries",
+        summary:
+          "Port handling equipment, tugboats, coastal vessels, and diesel locomotives with SCR units.",
+        recommendedPackaging: ["ibc"] as PackagingOptionId[],
+        packagingLabel: "IBC Tote (1,000 L)",
+      },
+    ],
   },
 
   offerings: [

@@ -41,6 +41,12 @@ export function VerifiedClaimsBlock() {
           body: verifiedClaims.installationSupportText,
         }
       : null,
+    verifiedClaims.showEmissionStats
+      ? {
+          title: "Verified Emission Benchmarks",
+          body: verifiedClaims.emissionStatsText,
+        }
+      : null,
   ].filter((item): item is { title: string; body: string } => item !== null);
 
   if (items.length === 0) {

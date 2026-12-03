@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const dict = getDictionary("en");
 
 const NAV_ITEMS = [
+  { href: "/why-adblue", label: dict.nav.whyAdBlue },
   { href: "/how-it-works", label: dict.nav.howItWorks },
   { href: "/models", label: dict.nav.models },
   { href: "/configurator", label: dict.nav.configurator },
@@ -48,7 +49,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
             return (
@@ -56,7 +57,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "px-2.5 py-1.5 text-sm transition-colors",
+                  "whitespace-nowrap px-2 py-1.5 text-[13px] transition-colors xl:px-2.5 xl:text-sm",
                   active
                     ? "font-semibold text-[#005eb8] underline decoration-[#005eb8] decoration-2 underline-offset-8"
                     : "text-muted-foreground hover:text-foreground"

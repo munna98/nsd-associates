@@ -8,6 +8,7 @@ export interface LocaleDictionary {
   dir: TextDirection;
   nav: {
     home: string;
+    whyAdBlue: string;
     howItWorks: string;
     models: string;
     configurator: string;
@@ -38,6 +39,7 @@ export const dictionaries: Record<"en", LocaleDictionary> &
     dir: "ltr",
     nav: {
       home: "Home",
+      whyAdBlue: "Why AdBlue",
       howItWorks: "How It Works",
       models: "Plant Models",
       configurator: "Configurator",

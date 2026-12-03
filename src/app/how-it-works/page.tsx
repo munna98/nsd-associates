@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/site.config";
+import { ScrReactionDiagram } from "@/components/scr-reaction-diagram";
 import { ProcessFlowDiagram } from "@/components/process-flow-diagram";
 import { StageSchematic } from "@/components/stage-schematic";
 import {
@@ -144,6 +145,10 @@ export default function HowItWorksPage() {
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-8">
+            <ScrReactionDiagram />
           </div>
 
           <VerifiedClaimsBlock />

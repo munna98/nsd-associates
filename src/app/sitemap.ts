@@ -3,6 +3,7 @@ import { siteConfig } from "@/site.config";
 
 const ROUTES = [
   { path: "/", priority: 1.0, changeFrequency: "monthly" as const },
+  { path: "/why-adblue", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/configurator", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/how-it-works", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/models", priority: 0.85, changeFrequency: "monthly" as const },

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { CheckSquare } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckSquare } from "lucide-react";
+import { siteConfig } from "@/site.config";
 import { ChecklistLeadGate } from "@/components/checklist-lead-gate";
 import { ProofLadderBadge } from "@/components/proof-ladder-badge";
 import { FinalCta } from "@/components/final-cta";
@@ -112,8 +114,69 @@ export default function BusinessSetupPage() {
         </div>
       </section>
 
+      {/* Who Buys DEF & Packaging Fit */}
+      <section className="border-b border-border bg-card py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <ProofLadderBadge step={3} label="Size it · Buyer segments & packaging" />
+              <h2 className="mt-3 font-heading text-2xl font-bold text-foreground sm:text-3xl">
+                Who buys DEF &amp; matching packaging formats
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Match your local buyer mix to the right filling line before sizing
+                plant capacity.
+              </p>
+            </div>
+            <Link
+              href="/why-adblue"
+              className="font-mono text-xs font-semibold text-[#005eb8] underline underline-offset-4 hover:text-[#004b94]"
+            >
+              See SCR pollution role &amp; demand drivers →
+            </Link>
+          </div>
+
+          <div className="mt-6 overflow-x-auto border border-border bg-background">
+            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-border bg-secondary/70 font-mono text-xs text-foreground uppercase">
+                  <th className="px-4 py-3 font-semibold">Sector</th>
+                  <th className="px-4 py-3 font-semibold">Demand Use Case</th>
+                  <th className="px-4 py-3 font-semibold">Typical Packaging</th>
+                  <th className="px-4 py-3 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {siteConfig.whyAdBlue.demandSectors.map((sector) => (
+                  <tr key={sector.id}>
+                    <td className="px-4 py-3 font-heading font-bold text-foreground">
+                      {sector.title}
+                    </td>
+                    <td className="px-4 py-3 text-xs text-muted-foreground sm:text-sm">
+                      {sector.summary}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-xs text-[#005eb8]">
+                      {sector.packagingLabel}
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <Link
+                        href={`/configurator?packaging=${sector.recommendedPackaging.join(",")}`}
+                        className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#005eb8] underline underline-offset-4 hover:text-[#004b94]"
+                      >
+                        <span>Size setup</span>
+                        <ArrowRight className="size-3" aria-hidden="true" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* What you need to start + PDF Lead Magnet */}
-      <section className="bg-card py-12 sm:py-16">
+      <section className="bg-background py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-6">

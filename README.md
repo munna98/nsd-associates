@@ -57,6 +57,8 @@ Per **The Trust Contract**, unverified claims are hidden on the live site by def
    - Verify exact warranty duration, covered components (RO membranes, pumps, vessels, PLC/instrumentation), exclusions, and spare-part terms.
 3. **Installation & After-Sales Support SLA (`siteConfig.verifiedClaims.showInstallationSupport`)**
    - Verify on-site commissioning scope, travel/accommodation terms for international deployments, and post-commissioning response/support terms.
+4. **Emission Reduction Percentages & Regulatory Mandates (`siteConfig.verifiedClaims.showEmissionStats`)**
+   - Verify exact NOx reduction percentages, SCR dosing ratios, and regional emission standard citations (e.g., BS-VI, Euro VI, Tier 4 / Stage V) against official regulatory documentation before publishing specific numbers.
 
 ---
 

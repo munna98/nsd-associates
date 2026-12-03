@@ -41,6 +41,11 @@ export function SiteFooter() {
             </h2>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
+                <Link href="/why-adblue" className="hover:text-white hover:underline">
+                  Why AdBlue / DEF &amp; Possibilities
+                </Link>
+              </li>
+              <li>
                 <Link href="/how-it-works" className="hover:text-white hover:underline">
                   How a DEF Plant Works
                 </Link>

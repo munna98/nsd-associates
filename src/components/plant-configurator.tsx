@@ -31,13 +31,22 @@ export function PlantConfigurator() {
     siteConfig.plantTiers[1]?.id ||
     siteConfig.plantTiers[0].id;
 
+  const initialPackagingParam = searchParams.get("packaging");
+  const validPackagingIds = new Set(
+    siteConfig.configurator.packagingOptions.map((o) => o.id)
+  );
+  const parsedPackaging = (initialPackagingParam || "")
+    .split(",")
+    .map((item) => item.trim() as PackagingOptionId)
+    .filter((item) => validPackagingIds.has(item));
+  const defaultPackaging: PackagingOptionId[] =
+    parsedPackaging.length > 0 ? parsedPackaging : ["can", "ibc"];
+
   // Step 1-4 configurator inputs
   const [selectedTierId, setSelectedTierId] = useState<string>(validInitialTier);
   const [automationId, setAutomationId] = useState<AutomationLevelId>("semi");
-  const [packagingIds, setPackagingIds] = useState<PackagingOptionId[]>([
-    "can",
-    "ibc",
-  ]);
+  const [packagingIds, setPackagingIds] =
+    useState<PackagingOptionId[]>(defaultPackaging);
   const [country, setCountry] = useState<string>("India");
 
   // Step 1 of lead form: max 4 fields (Name, Country synced above, Company, WhatsApp)

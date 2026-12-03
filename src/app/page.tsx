@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Globe2, Wrench, ShieldAlert } from "lucide-react";
 import { siteConfig } from "@/site.config";
 import { buildWhatsAppUrl, formatDualCapacity } from "@/lib/format";
+import { ScrReactionDiagram } from "@/components/scr-reaction-diagram";
 import { ProcessFlowDiagram } from "@/components/process-flow-diagram";
 import { PlaceholderSlot } from "@/components/placeholder-slot";
 import {
@@ -51,6 +52,68 @@ export default function HomePage() {
               <span>RESPONSE: {siteConfig.conversion.responsePromise}</span>
               <span>UNITS: L/day &amp; KL/day</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY ADBLUE & POSSIBILITIES — Step 01: Understand the role & demand */}
+      <section className="border-b border-border bg-card py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <ProofLadderBadge
+                step={1}
+                label="Understand it · Pollution control & demand"
+              />
+              <h2 className="mt-3 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
+                Why modern diesel depends on AdBlue / DEF
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                AdBlue / DEF neutralises harmful nitrogen oxides (NOx) in diesel
+                exhausts through Selective Catalytic Reduction (SCR). Every SCR
+                truck, bus, excavator, and generator consumes DEF continuously—and
+                because DEF is 67.5% demineralised water, local manufacturing
+                avoids long-distance freight on water weight.
+              </p>
+            </div>
+            <Link
+              href="/why-adblue"
+              className="font-mono text-xs font-semibold text-[#005eb8] underline underline-offset-4 hover:text-[#004b94]"
+            >
+              Read why AdBlue &amp; possibilities →
+            </Link>
+          </div>
+
+          <div className="mt-8">
+            <ScrReactionDiagram />
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {siteConfig.whyAdBlue.demandSectors.map((sector) => (
+              <div
+                key={sector.id}
+                className="flex flex-col justify-between border border-border bg-background p-4"
+              >
+                <div>
+                  <span className="font-mono text-[11px] font-semibold text-[#005eb8]">
+                    {sector.code} · {sector.packagingLabel}
+                  </span>
+                  <h3 className="mt-1 font-heading text-base font-bold text-foreground">
+                    {sector.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {sector.summary}
+                  </p>
+                </div>
+                <Link
+                  href={`/configurator?packaging=${sector.recommendedPackaging.join(",")}`}
+                  className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#005eb8] underline underline-offset-4 hover:text-[#004b94]"
+                >
+                  <span>Size a plant for this sector</span>
+                  <ArrowRight className="size-3" aria-hidden="true" />
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
