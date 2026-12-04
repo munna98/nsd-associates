@@ -55,7 +55,7 @@ export function ProcessFlowDiagram({
   showDetailsLink?: boolean;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -73,7 +73,7 @@ export function ProcessFlowDiagram({
   }
 
   return (
-    <div className="border border-border bg-card">
+    <div className={cn("border border-border bg-card", !isPlaying && "anim-paused")}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/60 px-4 py-2.5">
         <span className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
           FIG 1.0 — DEF MANUFACTURING PROCESS FLOW (6 STAGES)

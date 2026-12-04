@@ -260,6 +260,23 @@
   animation: def-nox-drift 2s linear 1.3s infinite;
 }
 
+.anim-paused .anim-flow,
+.anim-paused .anim-spin-slow,
+.anim-paused .anim-prill-1,
+.anim-paused .anim-prill-2,
+.anim-paused .anim-prill-3,
+.anim-paused .anim-tank-level,
+.anim-paused .anim-fill-bar,
+.anim-paused .anim-pulse-soft,
+.anim-paused .anim-vapour-1,
+.anim-paused .anim-vapour-2,
+.anim-paused .anim-vapour-3,
+.anim-paused .anim-nox-1,
+.anim-paused .anim-nox-2,
+.anim-paused .anim-nox-3 {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-flow,
   .anim-spin-slow,

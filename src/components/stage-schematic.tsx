@@ -1,15 +1,43 @@
+"use client";
+
+import { useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { cn } from "@/lib/utils";
+
 /**
  * Animated CAD-style SVG schematic for each of the 6 DEF plant stages.
- * Pure CSS/SVG motion, zero JS overhead, respects prefers-reduced-motion.
+ * Paused by default; user clicks Play to inspect motion.
  */
 export function StageSchematic({ step }: { step: number }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
-    <svg
-      viewBox="0 0 280 140"
-      role="img"
-      aria-label={`Technical schematic for stage ${step}`}
-      className="h-auto w-full border border-border bg-[#f4f7fb]"
-    >
+    <div className={cn("relative border border-border bg-[#f4f7fb]", !isPlaying && "anim-paused")}>
+      <button
+        type="button"
+        onClick={() => setIsPlaying((prev) => !prev)}
+        aria-label={isPlaying ? `Pause stage ${step} animation` : `Play stage ${step} animation`}
+        className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 border border-border bg-card/95 px-2 py-0.5 font-mono text-[10px] font-medium text-foreground transition-colors hover:bg-muted"
+      >
+        {isPlaying ? (
+          <>
+            <Pause className="size-2.5 text-[#005eb8]" aria-hidden="true" />
+            <span>Pause</span>
+          </>
+        ) : (
+          <>
+            <Play className="size-2.5 text-[#005eb8]" aria-hidden="true" />
+            <span>Play</span>
+          </>
+        )}
+      </button>
+
+      <svg
+        viewBox="0 0 280 140"
+        role="img"
+        aria-label={`Technical schematic for stage ${step}`}
+        className="block h-auto w-full"
+      >
       {/* Blueprint border & grid lines */}
       <line x1="0" y1="35" x2="280" y2="35" stroke="#dbe4ee" strokeWidth="1" />
       <line x1="0" y1="70" x2="280" y2="70" stroke="#dbe4ee" strokeWidth="1" />
@@ -214,6 +242,7 @@ export function StageSchematic({ step }: { step: number }) {
           ))}
         </g>
       )}
-    </svg>
+      </svg>
+    </div>
   );
 }

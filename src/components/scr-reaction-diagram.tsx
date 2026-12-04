@@ -19,7 +19,7 @@ export function ScrReactionDiagram({
 }) {
   const steps = siteConfig.whyAdBlue.scrSteps;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -37,7 +37,7 @@ export function ScrReactionDiagram({
   }
 
   return (
-    <div className="border border-border bg-card">
+    <div className={cn("border border-border bg-card", !isPlaying && "anim-paused")}>
       {/* Top engineering bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/60 px-4 py-2.5">
         <span className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
