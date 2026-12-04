@@ -7,8 +7,9 @@ import { siteConfig } from "@/site.config";
 import { cn } from "@/lib/utils";
 
 /**
- * Animated CAD-style commercial diesel truck elevation & SCR exhaust cutaway.
- * Visualises how AdBlue / DEF turns toxic NOx exhaust into harmless N₂ + H₂O vapour.
+ * Animated CAD-style side-by-side comparison of two passenger diesel cars:
+ * - Case A: Diesel car WITHOUT AdBlue / DEF (emitting untreated NOx pollution)
+ * - Case B: Diesel car WITH AdBlue / DEF + SCR (converting NOx into N₂ + H₂O vapour)
  * Pure CSS/SVG animations, zero external JS animation libraries.
  */
 export function ScrReactionDiagram({
@@ -37,19 +38,22 @@ export function ScrReactionDiagram({
 
   return (
     <div className="border border-border bg-card">
+      {/* Top engineering bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/60 px-4 py-2.5">
         <span className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
-          FIG 0.1 — DIESEL VEHICLE SCR EXHAUST CUTAWAY (NOx → N₂ + H₂O)
+          FIG 0.1 — PASSENGER DIESEL CAR EMISSION COMPARISON: WITHOUT DEF vs. WITH DEF
         </span>
         <div className="flex items-center gap-3">
           <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">
-            LIVE CUTAWAY: ENGINE → DEF DOSING → SCR CATALYST → CLEAN VAPOUR
+            NOx POLLUTION VS. CLEAN N₂ + H₂O VAPOUR
           </span>
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
             aria-label={
-              isPlaying ? "Pause vehicle emission animation" : "Play vehicle emission animation"
+              isPlaying
+                ? "Pause vehicle emission comparison animation"
+                : "Play vehicle emission comparison animation"
             }
             className="inline-flex items-center gap-1.5 border border-border bg-card px-2 py-1 font-mono text-[11px] font-medium text-foreground transition-colors hover:bg-muted"
           >
@@ -68,528 +72,459 @@ export function ScrReactionDiagram({
         </div>
       </div>
 
-      {/* Vehicle Cutaway SVG (visible across mobile, tablet, and desktop) */}
-      <div className="overflow-x-auto bg-[#faf9f5] p-4 sm:p-6">
-        <svg
-          viewBox="0 0 940 295"
-          role="img"
-          aria-label="Cutaway diagram of a diesel truck showing hot NOx exhaust leaving the engine, 32.5% AdBlue DEF dosing from the blue tank, catalytic conversion in the SCR chamber, and clean nitrogen and water vapour exiting the tailpipe"
-          className="h-auto w-full min-w-[640px]"
-        >
-          <defs>
-            <marker
-              id="veh-arrow-amber"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="5.5"
-              markerHeight="5.5"
-              orient="auto-start-reverse"
+      {/* Side-by-side comparison grid */}
+      <div className="grid gap-4 bg-[#faf9f5] p-4 sm:p-6 lg:grid-cols-2">
+        {/* ================= CASE A: WITHOUT DEF (POLLUTION) ================= */}
+        <div className="border border-amber-800/30 bg-card">
+          <div className="flex items-center justify-between border-b border-amber-800/20 bg-amber-50 px-3.5 py-2">
+            <span className="font-mono text-[11px] font-bold text-amber-950 uppercase">
+              CASE A · DIESEL CAR WITHOUT DEF
+            </span>
+            <span className="border border-amber-700/40 bg-amber-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-amber-950">
+              UNTREATED NOx
+            </span>
+          </div>
+
+          <div className="p-3 sm:p-4">
+            <svg
+              viewBox="0 0 460 215"
+              role="img"
+              aria-label="Passenger diesel car without AdBlue DEF emitting dark NOx exhaust pollution from the tailpipe"
+              className="h-auto w-full"
             >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
-            </marker>
-            <marker
-              id="veh-arrow-blue"
-              viewBox="0 0 10 10"
-              refX="8"
-              refY="5"
-              markerWidth="5.5"
-              markerHeight="5.5"
-              orient="auto-start-reverse"
-            >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#005eb8" />
-            </marker>
-          </defs>
+              <rect
+                x="1"
+                y="1"
+                width="458"
+                height="213"
+                fill="#fffdf7"
+                stroke="#e5dcc5"
+                strokeWidth="1"
+              />
 
-          {/* Subtle blueprint background */}
-          <rect
-            x="1"
-            y="1"
-            width="938"
-            height="293"
-            fill="#faf9f5"
-            stroke="#d5dce4"
-            strokeWidth="1"
-          />
+              {/* Road datum */}
+              <line x1="16" y1="184" x2="444" y2="184" stroke="#0f1d2e" strokeWidth="1.4" />
+              <line
+                x1="16"
+                y1="190"
+                x2="444"
+                y2="190"
+                stroke="#cbd5e1"
+                strokeWidth="1"
+                strokeDasharray="8 6"
+              />
 
-          {/* Road / Ground Datum Line */}
-          <line
-            x1="28"
-            y1="256"
-            x2="912"
-            y2="256"
-            stroke="#0f1d2e"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="28"
-            y1="262"
-            x2="912"
-            y2="262"
-            stroke="#cbd5e1"
-            strokeWidth="1"
-            strokeDasharray="10 8"
-          />
+              {/* Passenger Diesel Sedan/Crossover Silhouette (facing left) */}
+              <path
+                d="M 44 152 L 46 126 Q 48 114 66 110 L 116 102 L 154 68 Q 166 60 186 60 L 266 60 Q 288 60 304 76 L 332 104 L 348 112 Q 356 116 356 128 L 356 152 L 316 152 A 28 28 0 0 0 262 152 L 138 152 A 28 28 0 0 0 84 152 Z"
+                fill="#ffffff"
+                stroke="#0f1d2e"
+                strokeWidth="1.6"
+              />
+              {/* Cabin Windows */}
+              <polygon
+                points="126,102 158,68 212,68 212,102"
+                fill="#f1efe7"
+                stroke="#0f1d2e"
+                strokeWidth="1.1"
+              />
+              <polygon
+                points="220,68 264,68 298,102 220,102"
+                fill="#f1efe7"
+                stroke="#0f1d2e"
+                strokeWidth="1.1"
+              />
+              {/* Headlight & Taillamp */}
+              <polygon points="46,120 62,118 58,128 45,128" fill="#fef3c7" stroke="#0f1d2e" strokeWidth="0.9" />
+              <rect x="346" y="116" width="10" height="11" fill="#fecaca" stroke="#0f1d2e" strokeWidth="0.9" />
 
-          {/* ================= TRUCK BODY SILHOUETTE ================= */}
-          {/* Cargo Box Body (translucent cutaway so under-chassis & tank stand out) */}
-          <rect
-            x="270"
-            y="42"
-            width="486"
-            height="142"
-            fill="#ffffff"
-            fillOpacity="0.65"
-            stroke="#94a3b8"
-            strokeWidth="1.4"
-          />
-          {/* Cargo vertical rib lines */}
-          <line x1="365" y1="42" x2="365" y2="184" stroke="#e2e8f0" strokeWidth="1" />
-          <line x1="465" y1="42" x2="465" y2="184" stroke="#e2e8f0" strokeWidth="1" />
-          <line x1="565" y1="42" x2="565" y2="184" stroke="#e2e8f0" strokeWidth="1" />
-          <line x1="665" y1="42" x2="665" y2="184" stroke="#e2e8f0" strokeWidth="1" />
-          <text
-            x="513"
-            y="72"
-            textAnchor="middle"
-            fontSize="11"
-            fontFamily="ui-monospace, monospace"
-            fill="#64748b"
-            letterSpacing="2"
-          >
-            COMMERCIAL SCR DIESEL VEHICLE · CHASSIS CUTAWAY
-          </text>
+              {/* Wheels */}
+              {[111, 289].map((wx) => (
+                <g key={wx}>
+                  <circle cx={wx} cy="160" r="24" fill="#0f1d2e" />
+                  <circle cx={wx} cy="160" r="13" fill="#e2e8f0" stroke="#0f1d2e" strokeWidth="1.1" />
+                  <circle cx={wx} cy="160" r="4" fill="#0f1d2e" />
+                </g>
+              ))}
 
-          {/* Chassis Frame Rail */}
-          <rect
-            x="92"
-            y="184"
-            width="672"
-            height="11"
-            fill="#cbd5e1"
-            stroke="#46576c"
-            strokeWidth="1"
-          />
-
-          {/* Truck Cab */}
-          <path
-            d="M 88 214 L 88 148 L 112 82 L 246 82 L 256 184 L 256 214 L 210 214 A 34 34 0 0 0 138 214 Z"
-            fill="#ffffff"
-            stroke="#0f1d2e"
-            strokeWidth="1.75"
-          />
-          {/* Cab Windshield */}
-          <polygon
-            points="96,144 118,90 162,90 162,144"
-            fill="#eaf2fa"
-            stroke="#0f1d2e"
-            strokeWidth="1.2"
-          />
-          {/* Cab Side Window */}
-          <rect
-            x="172"
-            y="92"
-            width="58"
-            height="50"
-            fill="#eaf2fa"
-            stroke="#0f1d2e"
-            strokeWidth="1.2"
-          />
-          {/* Headlight & Front Grille */}
-          <rect x="88" y="176" width="12" height="14" fill="#fef3c7" stroke="#0f1d2e" strokeWidth="1" />
-          <line x1="88" y1="158" x2="112" y2="158" stroke="#94a3b8" strokeWidth="1.2" />
-          <line x1="88" y1="165" x2="112" y2="165" stroke="#94a3b8" strokeWidth="1.2" />
-
-          {/* Front Wheel */}
-          <g>
-            <circle cx="174" cy="224" r="31" fill="#0f1d2e" />
-            <circle cx="174" cy="224" r="17" fill="#e2e8f0" stroke="#0f1d2e" strokeWidth="1.2" />
-            <circle cx="174" cy="224" r="5" fill="#0f1d2e" />
-          </g>
-
-          {/* Rear Dual Wheels */}
-          {[614, 686].map((wx) => (
-            <g key={wx}>
-              <circle cx={wx} cy="224" r="31" fill="#0f1d2e" />
-              <circle cx={wx} cy="224" r="17" fill="#e2e8f0" stroke="#0f1d2e" strokeWidth="1.2" />
-              <circle cx={wx} cy="224" r="5" fill="#0f1d2e" />
-            </g>
-          ))}
-
-          {/* ================= STAGE 01: DIESEL ENGINE & RAW NOx ================= */}
-          <g
-            role="button"
-            tabIndex={0}
-            aria-label="Inspect SCR-01: Diesel Engine Exhaust NOx"
-            onClick={() => handleSelect(0)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                handleSelect(0);
-              }
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {/* Engine Block inside cab */}
-            <rect
-              x="160"
-              y="152"
-              width="66"
-              height="40"
-              rx="2"
-              fill={activeIndex === 0 ? "#fef3c7" : "#f1efe7"}
-              stroke={activeIndex === 0 ? "#b45309" : "#0f1d2e"}
-              strokeWidth={activeIndex === 0 ? "2" : "1.4"}
-            />
-            <text
-              x="193"
-              y="170"
-              textAnchor="middle"
-              fontSize="9"
-              fontFamily="ui-monospace, monospace"
-              fill="#0f1d2e"
-              fontWeight="700"
-            >
-              DIESEL
-            </text>
-            <text
-              x="193"
-              y="182"
-              textAnchor="middle"
-              fontSize="8.5"
-              fontFamily="ui-monospace, monospace"
-              fill="#b45309"
-              fontWeight="700"
-            >
-              ENGINE
-            </text>
-
-            {/* Exhaust Manifold Pipe from Engine to Mixing Zone */}
-            <path
-              d="M 226 178 L 246 178 L 246 212 L 336 212"
-              fill="none"
-              stroke="#46576c"
-              strokeWidth="9"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M 226 178 L 246 178 L 246 212 L 336 212"
-              fill="none"
-              stroke="#b45309"
-              strokeWidth="3"
-              className="anim-flow"
-            />
-            {/* Moving NOx particles inside pre-catalyst pipe */}
-            <circle cx="256" cy="212" r="2.6" fill="#92400e" className="anim-nox-1" />
-            <circle cx="256" cy="212" r="2.2" fill="#b45309" className="anim-nox-2" />
-            <circle cx="256" cy="212" r="2.4" fill="#78350f" className="anim-nox-3" />
-
-            {/* Top Callout 01 */}
-            <line x1="193" y1="152" x2="193" y2="54" stroke="#b45309" strokeWidth="1" strokeDasharray="3 2" />
-            <rect
-              x="98"
-              y="16"
-              width="156"
-              height="38"
-              fill={activeIndex === 0 ? "#fef3c7" : "#ffffff"}
-              stroke={activeIndex === 0 ? "#b45309" : "#0f1d2e"}
-              strokeWidth={activeIndex === 0 ? "1.6" : "1.1"}
-            />
-            <text x="176" y="32" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#b45309" fontWeight="700">
-              01 · RAW EXHAUST (NOx)
-            </text>
-            <text x="176" y="45" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#46576c">
-              HOT GAS FROM ENGINE
-            </text>
-          </g>
-
-          {/* ================= STAGE 02: DEF TANK & DOSING INJECTOR ================= */}
-          <g
-            role="button"
-            tabIndex={0}
-            aria-label="Inspect SCR-02: AdBlue DEF Tank and Dosing Injector"
-            onClick={() => handleSelect(1)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                handleSelect(1);
-              }
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {/* Chassis-mounted Blue DEF Tank */}
-            <rect
-              x="294"
-              y="128"
-              width="66"
-              height="48"
-              rx="3"
-              fill="#ffffff"
-              stroke={activeIndex === 1 ? "#005eb8" : "#0f1d2e"}
-              strokeWidth={activeIndex === 1 ? "2" : "1.5"}
-            />
-            <rect
-              x="297"
-              y="144"
-              width="60"
-              height="29"
-              fill="#93c5fd"
-              fillOpacity="0.65"
-              className="anim-tank-level"
-            />
-            {/* Blue Tank Cap */}
-            <rect x="304" y="122" width="14" height="6" fill="#005eb8" />
-            <text
-              x="327"
-              y="149"
-              textAnchor="middle"
-              fontSize="9.5"
-              fontFamily="ui-monospace, monospace"
-              fill="#0f1d2e"
-              fontWeight="700"
-            >
-              DEF
-            </text>
-            <text
-              x="327"
-              y="162"
-              textAnchor="middle"
-              fontSize="8"
-              fontFamily="ui-monospace, monospace"
-              fill="#005eb8"
-              fontWeight="700"
-            >
-              32.5%
-            </text>
-
-            {/* Dosing Line to Injector */}
-            <path
-              d="M 360 156 L 392 156 L 392 198"
-              fill="none"
-              stroke="#005eb8"
-              strokeWidth="2.2"
-              className="anim-flow"
-              markerEnd="url(#veh-arrow-blue)"
-            />
-
-            {/* Mixing Pipe Section */}
-            <rect
-              x="336"
-              y="204"
-              width="124"
-              height="16"
-              fill="#f1efe7"
-              stroke="#46576c"
-              strokeWidth="1.2"
-            />
-            {/* Injector Nozzle */}
-            <rect x="386" y="197" width="12" height="9" fill="#005eb8" />
-            {/* Fine Urea Spray Mist inside mixing pipe */}
-            <circle cx="388" cy="208" r="1.8" fill="#005eb8" className="anim-prill-1" />
-            <circle cx="392" cy="207" r="2" fill="#005eb8" className="anim-prill-2" />
-            <circle cx="396" cy="208" r="1.8" fill="#005eb8" className="anim-prill-3" />
-
-            {/* Top Callout 02 */}
-            <line x1="342" y1="128" x2="342" y2="54" stroke="#005eb8" strokeWidth="1" strokeDasharray="3 2" />
-            <rect
-              x="278"
-              y="16"
-              width="156"
-              height="38"
-              fill={activeIndex === 1 ? "#eaf2fa" : "#ffffff"}
-              stroke={activeIndex === 1 ? "#005eb8" : "#0f1d2e"}
-              strokeWidth={activeIndex === 1 ? "1.6" : "1.1"}
-            />
-            <text x="356" y="32" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
-              02 · DEF TANK &amp; DOSING
-            </text>
-            <text x="356" y="45" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#46576c">
-              SPRAYS 32.5% UREA MIST
-            </text>
-          </g>
-
-          {/* ================= STAGE 03: SCR CATALYST MUFFLER ================= */}
-          <g
-            role="button"
-            tabIndex={0}
-            aria-label="Inspect SCR-03: SCR Catalyst Chamber"
-            onClick={() => handleSelect(2)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                handleSelect(2);
-              }
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {/* SCR Muffler Housing */}
-            <rect
-              x="460"
-              y="190"
-              width="112"
-              height="44"
-              rx="4"
-              fill={activeIndex === 2 ? "#eaf2fa" : "#ffffff"}
-              stroke={activeIndex === 2 ? "#005eb8" : "#0f1d2e"}
-              strokeWidth={activeIndex === 2 ? "2" : "1.6"}
-            />
-            {/* Honeycomb ceramic catalyst block */}
-            <rect
-              x="472"
-              y="197"
-              width="88"
-              height="30"
-              fill="#dbeafe"
-              stroke="#005eb8"
-              strokeWidth="1"
-              className="anim-pulse-soft"
-            />
-            <line x1="494" y1="197" x2="494" y2="227" stroke="#93c5fd" strokeWidth="1" />
-            <line x1="516" y1="197" x2="516" y2="227" stroke="#93c5fd" strokeWidth="1" />
-            <line x1="538" y1="197" x2="538" y2="227" stroke="#93c5fd" strokeWidth="1" />
-            <text
-              x="516"
-              y="215"
-              textAnchor="middle"
-              fontSize="9.5"
-              fontFamily="ui-monospace, monospace"
-              fill="#005eb8"
-              fontWeight="700"
-            >
-              SCR CORE
-            </text>
-
-            {/* Top Callout 03 */}
-            <line x1="516" y1="190" x2="516" y2="54" stroke="#005eb8" strokeWidth="1" strokeDasharray="3 2" />
-            <rect
-              x="456"
-              y="16"
-              width="156"
-              height="38"
-              fill={activeIndex === 2 ? "#eaf2fa" : "#ffffff"}
-              stroke={activeIndex === 2 ? "#005eb8" : "#0f1d2e"}
-              strokeWidth={activeIndex === 2 ? "1.6" : "1.1"}
-            />
-            <text x="534" y="32" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
-              03 · SCR CATALYST
-            </text>
-            <text x="534" y="45" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#46576c">
-              NOx + NH₃ REACTION
-            </text>
-          </g>
-
-          {/* ================= STAGE 04: TAILPIPE & CLEAN VAPOUR ================= */}
-          <g
-            role="button"
-            tabIndex={0}
-            aria-label="Inspect SCR-04: Clean Tailpipe Nitrogen and Water Vapour"
-            onClick={() => handleSelect(3)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                handleSelect(3);
-              }
-            }}
-            style={{ cursor: "pointer" }}
-          >
-            {/* Clean Tailpipe extending past rear dual wheels */}
-            <path
-              d="M 572 212 L 774 212 L 792 202"
-              fill="none"
-              stroke="#46576c"
-              strokeWidth="8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M 572 212 L 774 212 L 792 202"
-              fill="none"
-              stroke="#005eb8"
-              strokeWidth="2.8"
-              className="anim-flow"
-            />
-
-            {/* Animated Clean Nitrogen + Water Vapour Plumes */}
-            <g className="anim-vapour-1">
-              <circle cx="808" cy="196" r="10" fill="#dbeafe" stroke="#005eb8" strokeWidth="1" />
-              <circle cx="820" cy="191" r="7" fill="#eff6ff" />
-            </g>
-            <g className="anim-vapour-2">
-              <circle cx="814" cy="192" r="11" fill="#dbeafe" stroke="#005eb8" strokeWidth="1" />
-              <text
-                x="814"
-                y="195"
-                textAnchor="middle"
-                fontSize="7.5"
-                fontFamily="ui-monospace, monospace"
-                fill="#005eb8"
-                fontWeight="700"
-              >
-                N₂
+              {/* Under-hood Diesel Engine */}
+              <rect
+                x="68"
+                y="114"
+                width="48"
+                height="28"
+                rx="2"
+                fill="#fef3c7"
+                stroke="#b45309"
+                strokeWidth="1.3"
+              />
+              <text x="92" y="126" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#0f1d2e" fontWeight="700">
+                DIESEL
               </text>
-            </g>
-            <g className="anim-vapour-3">
-              <circle cx="812" cy="198" r="11" fill="#eff6ff" stroke="#005eb8" strokeWidth="1" />
-              <text
-                x="812"
-                y="201"
-                textAnchor="middle"
-                fontSize="7.5"
-                fontFamily="ui-monospace, monospace"
-                fill="#005eb8"
-                fontWeight="700"
-              >
-                H₂O
+              <text x="92" y="136" textAnchor="middle" fontSize="7" fontFamily="ui-monospace, monospace" fill="#b45309" fontWeight="700">
+                ENGINE
               </text>
-            </g>
 
-            {/* Clean Outlet Badge */}
-            <rect
-              x="796"
-              y="124"
-              width="124"
-              height="42"
-              fill={activeIndex === 3 ? "#eaf2fa" : "#ffffff"}
-              stroke={activeIndex === 3 ? "#005eb8" : "#0f1d2e"}
-              strokeWidth={activeIndex === 3 ? "1.6" : "1.2"}
-            />
-            <text x="858" y="142" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
-              CLEAN VAPOUR OUT
-            </text>
-            <text x="858" y="156" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#0f1d2e">
-              HARMLESS N₂ + H₂O
-            </text>
+              {/* Bare straight exhaust pipe (NO DEF / NO SCR) */}
+              <path
+                d="M 116 132 L 136 132 L 146 156 L 366 156"
+                fill="none"
+                stroke="#46576c"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 116 132 L 136 132 L 146 156 L 366 156"
+                fill="none"
+                stroke="#b45309"
+                strokeWidth="2.6"
+                className="anim-flow"
+              />
 
-            {/* Top Callout 04 */}
-            <line x1="782" y1="206" x2="782" y2="54" stroke="#005eb8" strokeWidth="1" strokeDasharray="3 2" />
-            <rect
-              x="656"
-              y="16"
-              width="172"
-              height="38"
-              fill={activeIndex === 3 ? "#eaf2fa" : "#ffffff"}
-              stroke={activeIndex === 3 ? "#005eb8" : "#0f1d2e"}
-              strokeWidth={activeIndex === 3 ? "1.6" : "1.1"}
-            />
-            <text x="742" y="32" textAnchor="middle" fontSize="9.5" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
-              04 · TAILPIPE OUTLET
-            </text>
-            <text x="742" y="45" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#46576c">
-              REDUCED NOx EMISSIONS
-            </text>
-          </g>
+              {/* Moving raw NOx particles inside bare pipe */}
+              <circle cx="160" cy="156" r="2.2" fill="#78350f" className="anim-nox-1" />
+              <circle cx="215" cy="156" r="2.2" fill="#92400e" className="anim-nox-2" />
+              <circle cx="270" cy="156" r="2.2" fill="#b45309" className="anim-nox-3" />
 
-          <text
-            x="28"
-            y="282"
-            fontSize="10"
-            fontFamily="ui-monospace, monospace"
-            fill="#46576c"
-          >
-            CLICK ANY CALLOUT (01–04) TO INSPECT · APPLIES TO SCR TRUCKS, BUSES, EXCAVATORS, TRACTORS &amp; GENSETS
-          </text>
-        </svg>
+              {/* Missing SCR indicator */}
+              <rect
+                x="188"
+                y="118"
+                width="98"
+                height="24"
+                fill="#fffbeb"
+                stroke="#b45309"
+                strokeWidth="1"
+                strokeDasharray="3 2"
+              />
+              <text x="237" y="133" textAnchor="middle" fontSize="8" fontFamily="ui-monospace, monospace" fill="#92400e" fontWeight="700">
+                NO DEF / NO SCR
+              </text>
+
+              {/* Animated Dark NOx Pollution Smoke Plumes */}
+              <g className="anim-vapour-1">
+                <circle cx="378" cy="150" r="10" fill="#d6c7b2" stroke="#92400e" strokeWidth="1" />
+                <text x="378" y="153" textAnchor="middle" fontSize="7" fontFamily="ui-monospace, monospace" fill="#78350f" fontWeight="700">
+                  NOx
+                </text>
+              </g>
+              <g className="anim-vapour-2">
+                <circle cx="384" cy="146" r="11" fill="#cbb79b" stroke="#78350f" strokeWidth="1" />
+                <text x="384" y="149" textAnchor="middle" fontSize="7" fontFamily="ui-monospace, monospace" fill="#78350f" fontWeight="700">
+                  NOx
+                </text>
+              </g>
+              <g className="anim-vapour-3">
+                <circle cx="380" cy="152" r="9.5" fill="#e5d9c5" stroke="#b45309" strokeWidth="1" />
+                <text x="380" y="155" textAnchor="middle" fontSize="6.8" fontFamily="ui-monospace, monospace" fill="#92400e" fontWeight="700">
+                  SMOG
+                </text>
+              </g>
+
+              {/* Pollution Label */}
+              <rect x="334" y="72" width="112" height="34" fill="#fffbeb" stroke="#b45309" strokeWidth="1.2" />
+              <text x="390" y="87" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#92400e" fontWeight="700">
+                HIGH NOx OUTPUT
+              </text>
+              <text x="390" y="99" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#78350f">
+                AIR POLLUTION OUT
+              </text>
+            </svg>
+
+            <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+              Without SCR and AdBlue / DEF, hot diesel exhaust discharges
+              untreated nitrogen oxides (<strong className="text-foreground">NOx</strong>)
+              directly into city air and highway corridors.
+            </p>
+          </div>
+        </div>
+
+        {/* ================= CASE B: WITH DEF + SCR (CLEAN VAPOUR) ================= */}
+        <div className="border border-[#005eb8]/40 bg-card">
+          <div className="flex items-center justify-between border-b border-[#005eb8]/20 bg-[#eaf2fa] px-3.5 py-2">
+            <span className="font-mono text-[11px] font-bold text-[#0f1d2e] uppercase">
+              CASE B · DIESEL CAR WITH ADBLUE / DEF
+            </span>
+            <span className="border border-[#005eb8] bg-[#005eb8] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+              NOx NEUTRALISED
+            </span>
+          </div>
+
+          <div className="p-3 sm:p-4">
+            <svg
+              viewBox="0 0 460 215"
+              role="img"
+              aria-label="Passenger diesel car using AdBlue DEF with SCR catalyst converting NOx into clean nitrogen and water vapour"
+              className="h-auto w-full"
+            >
+              <rect
+                x="1"
+                y="1"
+                width="458"
+                height="213"
+                fill="#f8fbff"
+                stroke="#cfe0f2"
+                strokeWidth="1"
+              />
+
+              {/* Road datum */}
+              <line x1="16" y1="184" x2="444" y2="184" stroke="#0f1d2e" strokeWidth="1.4" />
+              <line
+                x1="16"
+                y1="190"
+                x2="444"
+                y2="190"
+                stroke="#cbd5e1"
+                strokeWidth="1"
+                strokeDasharray="8 6"
+              />
+
+              {/* Passenger Diesel Sedan/Crossover Silhouette (facing left) */}
+              <path
+                d="M 44 152 L 46 126 Q 48 114 66 110 L 116 102 L 154 68 Q 166 60 186 60 L 266 60 Q 288 60 304 76 L 332 104 L 348 112 Q 356 116 356 128 L 356 152 L 316 152 A 28 28 0 0 0 262 152 L 138 152 A 28 28 0 0 0 84 152 Z"
+                fill="#ffffff"
+                stroke="#0f1d2e"
+                strokeWidth="1.6"
+              />
+              {/* Cabin Windows */}
+              <polygon
+                points="126,102 158,68 212,68 212,102"
+                fill="#eaf2fa"
+                stroke="#0f1d2e"
+                strokeWidth="1.1"
+              />
+              <polygon
+                points="220,68 264,68 298,102 220,102"
+                fill="#eaf2fa"
+                stroke="#0f1d2e"
+                strokeWidth="1.1"
+              />
+              {/* Headlight & Taillamp */}
+              <polygon points="46,120 62,118 58,128 45,128" fill="#fef3c7" stroke="#0f1d2e" strokeWidth="0.9" />
+              <rect x="346" y="116" width="10" height="11" fill="#fecaca" stroke="#0f1d2e" strokeWidth="0.9" />
+
+              {/* Wheels */}
+              {[111, 289].map((wx) => (
+                <g key={wx}>
+                  <circle cx={wx} cy="160" r="24" fill="#0f1d2e" />
+                  <circle cx={wx} cy="160" r="13" fill="#e2e8f0" stroke="#0f1d2e" strokeWidth="1.1" />
+                  <circle cx={wx} cy="160" r="4" fill="#0f1d2e" />
+                </g>
+              ))}
+
+              {/* STAGE 01: Diesel Engine */}
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label="Inspect SCR-01: Diesel Engine Exhaust"
+                onClick={() => handleSelect(0)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelect(0);
+                  }
+                }}
+                style={{ cursor: "pointer" }}
+              >
+                <rect
+                  x="68"
+                  y="114"
+                  width="48"
+                  height="28"
+                  rx="2"
+                  fill={activeIndex === 0 ? "#fef3c7" : "#f1efe7"}
+                  stroke={activeIndex === 0 ? "#b45309" : "#0f1d2e"}
+                  strokeWidth={activeIndex === 0 ? "1.8" : "1.3"}
+                />
+                <text x="92" y="126" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#0f1d2e" fontWeight="700">
+                  DIESEL
+                </text>
+                <text x="92" y="136" textAnchor="middle" fontSize="7" fontFamily="ui-monospace, monospace" fill="#b45309" fontWeight="700">
+                  01·NOx
+                </text>
+
+                {/* Pre-injector exhaust line */}
+                <path
+                  d="M 116 132 L 136 132 L 146 156 L 196 156"
+                  fill="none"
+                  stroke="#46576c"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 116 132 L 136 132 L 146 156 L 196 156"
+                  fill="none"
+                  stroke="#b45309"
+                  strokeWidth="2.5"
+                  className="anim-flow"
+                />
+              </g>
+
+              {/* STAGE 02: Blue DEF Tank + Dosing Spray */}
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label="Inspect SCR-02: Blue DEF Tank and Dosing Injector"
+                onClick={() => handleSelect(1)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelect(1);
+                  }
+                }}
+                style={{ cursor: "pointer" }}
+              >
+                {/* Rear Under-trunk DEF Tank */}
+                <rect
+                  x="298"
+                  y="110"
+                  width="40"
+                  height="28"
+                  rx="2"
+                  fill="#ffffff"
+                  stroke={activeIndex === 1 ? "#005eb8" : "#0f1d2e"}
+                  strokeWidth={activeIndex === 1 ? "1.8" : "1.3"}
+                />
+                <rect
+                  x="300"
+                  y="120"
+                  width="36"
+                  height="16"
+                  fill="#93c5fd"
+                  fillOpacity="0.7"
+                  className="anim-tank-level"
+                />
+                <rect x="331" y="106" width="7" height="4" fill="#005eb8" />
+                <text x="318" y="123" textAnchor="middle" fontSize="7" fontFamily="ui-monospace, monospace" fill="#0f1d2e" fontWeight="700">
+                  DEF
+                </text>
+                <text x="318" y="133" textAnchor="middle" fontSize="6.5" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
+                  32.5%
+                </text>
+
+                {/* Dosing supply line forward to injector */}
+                <path
+                  d="M 298 124 L 194 124 L 194 150"
+                  fill="none"
+                  stroke="#005eb8"
+                  strokeWidth="2"
+                  className="anim-flow"
+                />
+                {/* Injector nozzle */}
+                <rect x="189" y="147" width="10" height="7" fill="#005eb8" />
+                <circle cx="192" cy="156" r="1.5" fill="#005eb8" className="anim-prill-1" />
+                <circle cx="195" cy="155" r="1.7" fill="#005eb8" className="anim-prill-2" />
+                <circle cx="198" cy="156" r="1.5" fill="#005eb8" className="anim-prill-3" />
+              </g>
+
+              {/* STAGE 03: SCR Catalyst Core */}
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label="Inspect SCR-03: SCR Catalyst Core"
+                onClick={() => handleSelect(2)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelect(2);
+                  }
+                }}
+                style={{ cursor: "pointer" }}
+              >
+                <rect
+                  x="204"
+                  y="144"
+                  width="54"
+                  height="24"
+                  rx="3"
+                  fill={activeIndex === 2 ? "#eaf2fa" : "#ffffff"}
+                  stroke={activeIndex === 2 ? "#005eb8" : "#0f1d2e"}
+                  strokeWidth={activeIndex === 2 ? "1.8" : "1.4"}
+                />
+                <rect
+                  x="209"
+                  y="148"
+                  width="44"
+                  height="16"
+                  fill="#dbeafe"
+                  stroke="#005eb8"
+                  strokeWidth="0.9"
+                  className="anim-pulse-soft"
+                />
+                <text x="231" y="159" textAnchor="middle" fontSize="7.2" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
+                  03·SCR
+                </text>
+              </g>
+
+              {/* STAGE 04: Clean Tailpipe & N₂ + H₂O Vapour */}
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label="Inspect SCR-04: Clean Nitrogen and Water Vapour Outlet"
+                onClick={() => handleSelect(3)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelect(3);
+                  }
+                }}
+                style={{ cursor: "pointer" }}
+              >
+                <path
+                  d="M 258 156 L 366 156"
+                  fill="none"
+                  stroke="#46576c"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M 258 156 L 366 156"
+                  fill="none"
+                  stroke="#005eb8"
+                  strokeWidth="2.6"
+                  className="anim-flow"
+                />
+
+                {/* Clean N₂ + H₂O Vapour Plumes */}
+                <g className="anim-vapour-1">
+                  <circle cx="378" cy="150" r="10" fill="#dbeafe" stroke="#005eb8" strokeWidth="1" />
+                  <text x="378" y="153" textAnchor="middle" fontSize="7" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
+                    N₂
+                  </text>
+                </g>
+                <g className="anim-vapour-2">
+                  <circle cx="384" cy="146" r="11" fill="#eff6ff" stroke="#005eb8" strokeWidth="1" />
+                  <text x="384" y="149" textAnchor="middle" fontSize="7" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
+                    H₂O
+                  </text>
+                </g>
+                <g className="anim-vapour-3">
+                  <circle cx="380" cy="152" r="9.5" fill="#dbeafe" stroke="#005eb8" strokeWidth="1" />
+                  <text x="380" y="155" textAnchor="middle" fontSize="6.5" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
+                    CLEAN
+                  </text>
+                </g>
+
+                <rect x="334" y="72" width="112" height="34" fill="#eaf2fa" stroke="#005eb8" strokeWidth="1.2" />
+                <text x="390" y="87" textAnchor="middle" fontSize="8.5" fontFamily="ui-monospace, monospace" fill="#005eb8" fontWeight="700">
+                  CLEAN VAPOUR OUT
+                </text>
+                <text x="390" y="99" textAnchor="middle" fontSize="7.5" fontFamily="ui-monospace, monospace" fill="#0f1d2e">
+                  N₂ + H₂O ONLY
+                </text>
+              </g>
+            </svg>
+
+            <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
+              With AdBlue / DEF injected ahead of the SCR catalyst, toxic NOx
+              converts into harmless{" "}
+              <strong className="text-foreground">nitrogen (N₂)</strong> and{" "}
+              <strong className="text-foreground">water vapour (H₂O)</strong>.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* 4-Stage Selector Tabs */}
@@ -622,7 +557,7 @@ export function ScrReactionDiagram({
         })}
       </div>
 
-      {/* Live Step Readout */}
+      {/* Live Step Readout + Business Scope Insight */}
       <div className="border-t border-border bg-[#f4f7fb] px-4 py-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -634,18 +569,21 @@ export function ScrReactionDiagram({
             </h3>
           </div>
           <span className="font-mono text-[11px] text-muted-foreground">
-            REACTION STAGE 0{activeStep.step} / 04
+            CASE B MECHANISM · STAGE 0{activeStep.step} / 04
           </span>
         </div>
         <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
           {activeStep.detail}
+        </p>
+        <p className="mt-2 border-t border-border/70 pt-2 font-mono text-[11px] text-[#0f1d2e]">
+          BUSINESS SCOPE: Every diesel passenger car, SUV, truck, and bus built with SCR requires continuous DEF refills — making local DEF manufacturing a recurring consumable business.
         </p>
       </div>
 
       {showDetailsLink && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-secondary/40 px-4 py-3 text-xs">
           <span className="text-muted-foreground">
-            Every modern SCR truck, bus, excavator, and genset needs steady DEF supply.
+            From passenger diesel cars to heavy highway fleets, DEF demand grows with every SCR engine.
           </span>
           <Link
             href="/why-adblue"

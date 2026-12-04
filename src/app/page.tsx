@@ -71,9 +71,9 @@ export default function HomePage() {
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 AdBlue / DEF neutralises harmful nitrogen oxides (NOx) in diesel
                 exhausts through Selective Catalytic Reduction (SCR). Every SCR
-                truck, bus, excavator, and generator consumes DEF continuously—and
-                because DEF is 67.5% demineralised water, local manufacturing
-                avoids long-distance freight on water weight.
+                passenger diesel car, SUV, truck, bus, and generator consumes DEF
+                continuously—and because DEF is 67.5% demineralised water, local
+                manufacturing avoids long-distance freight on water weight.
               </p>
             </div>
             <Link
